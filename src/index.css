@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  *,
+  ::before,
+  ::after {
+    @apply transition-colors duration-500 ease-in-out;
+  }
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 font-mono overflow-x-hidden transition-colors duration-300;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark body {
+  @apply bg-slate-950 text-slate-100;
+  background-image: radial-gradient(#1e293b 1px, transparent 1px);
+}
+
+/* Custom Scrollbar for the Tech Feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100 dark:bg-slate-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-blue-600 rounded-none;
+  /* Square scrollbar */
+}
