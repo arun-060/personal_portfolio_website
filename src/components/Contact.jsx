@@ -43,7 +43,7 @@ const Contact = () => {
                                 </div>
                                 <div>
                                     <h4 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">Email Address</h4>
-                                    <p className="text-lg font-bold text-slate-900 dark:text-white">arun.reachtech@example.com</p>
+                                    <p className="text-lg font-bold text-slate-900 dark:text-white">arunkumargupta93226@gmail.com</p>
                                 </div>
                             </div>
 
@@ -53,7 +53,7 @@ const Contact = () => {
                                 </div>
                                 <div>
                                     <h4 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">Phone Number</h4>
-                                    <p className="text-lg font-bold text-slate-900 dark:text-white">+91 98765 43210</p>
+                                    <p className="text-lg font-bold text-slate-900 dark:text-white">+91 93226 94561</p>
                                 </div>
                             </div>
 
@@ -63,7 +63,7 @@ const Contact = () => {
                                 </div>
                                 <div>
                                     <h4 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">Base Location</h4>
-                                    <p className="text-lg font-bold text-slate-900 dark:text-white">Chiplun, India</p>
+                                    <p className="text-lg font-bold text-slate-900 dark:text-white">Kherdi, Chiplun, Maharashtra</p>
                                 </div>
                             </div>
                         </div>

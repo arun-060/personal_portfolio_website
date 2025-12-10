@@ -58,8 +58,8 @@ const Hero = () => {
                     >
                         Hi, I'm <span className="font-bold text-slate-900 dark:text-white">Arunkumar Gupta</span>.
                         I engineer robust applications and intelligent systems.
-                        Focusing on <span className="bg-blue-50 dark:bg-blue-900/20 text-blue-800 dark:text-blue-300 px-1 border border-blue-100 dark:border-blue-800">React</span>,
-                        <span className="bg-sky-50 dark:bg-sky-900/20 text-sky-800 dark:text-sky-300 px-1 mx-1 border border-sky-100 dark:border-sky-800">Android</span>, and
+                        Focusing on <span className="bg-blue-50 dark:bg-blue-900/20 text-blue-800 dark:text-blue-300 px-1 border border-blue-100 dark:border-blue-800">Web</span>,
+                        <span className="bg-sky-50 dark:bg-sky-900/20 text-sky-800 dark:text-sky-300 px-1 mx-1 border border-sky-100 dark:border-sky-800">Mobile</span>, and
                         <span className="bg-indigo-50 dark:bg-indigo-900/20 text-indigo-800 dark:text-indigo-300 px-1 mx-1 border border-indigo-100 dark:border-indigo-800">AI</span>.
                     </motion.p>
 

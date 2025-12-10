@@ -3,12 +3,48 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Github, ExternalLink, Folder, GitBranch, Star, X, Info, Eye, Layers, Server, Terminal } from 'lucide-react';
 
 const projects = [
-    { name: 'AITherapist', desc: 'AI-powered mental health support tool providing real-time conversations.', tags: ['AI', 'Python', 'ML'], link: 'https://github.com/arun-060/AITherapist', lang: 'Python' },
-    { name: 'BrieflyAI', desc: 'Powerful summarization tool using advanced NLP algorithms.', tags: ['AI', 'NLP', 'API'], link: 'https://github.com/arun-060/BrieflyAI', lang: 'Python' },
-    { name: 'Food-Delivery', desc: 'Full-stack mobile application with cart and order tracking.', tags: ['Android', 'Firebase'], link: 'https://github.com/arun-060/Food-Delivery-App', lang: 'Kotlin' },
-    { name: 'DisasterMGT', desc: 'Resource allocation system for emergency relief efforts.', tags: ['Web', 'React'], link: 'https://github.com/arun-060/disasterManagement', lang: 'JS' },
-    { name: 'Text-Analyzer', desc: 'Scientific text complexity analysis using readability metrics.', tags: ['Data Sci', 'NLP'], link: 'https://github.com/arun-060/Text-Complexity-Analyzer', lang: 'Python' },
-    { name: 'Fitness_App', desc: 'Activity tracker with custom routines and progress graphs.', tags: ['Mobile', 'UI'], link: 'https://github.com/arun-060/Fitness_App', lang: 'Java' },
+    {
+        name: 'Relocate AI',
+        desc: 'AI-powered smart relocation assistant. Won 1st Prize at Codebits 3.0 National Hackathon. Features real-time neighborhood recommendations using Google Maps API and a conversational AI interface.',
+        tags: ['Flask', 'React', 'Google Maps API', 'LLM'],
+        link: 'https://github.com/arun-060/Relocate-AI',
+        lang: 'Python'
+    },
+    {
+        name: 'Disaster Relief Platform',
+        desc: 'Role-based coordination platform for managing disaster aid logistics. Reduced aid distribution time by 30% through real-time resource tracking and optimized database queries.',
+        tags: ['Node.js', 'MySQL', 'React', 'JWT'],
+        link: 'https://github.com/arun-060/Disaster-Relief-Coordination',
+        lang: 'JavaScript'
+    },
+    {
+        name: 'AI Therapist',
+        desc: 'Mental health chatbot fine-tuned on Llama 2. Features sentiment analysis, real-time WebSocket chat, and crisis detection algorithms for empathetic support.',
+        tags: ['Python', 'LLM', 'NLP', 'TensorFlow'],
+        link: 'https://github.com/arun-060/AI-Therapist',
+        lang: 'Python'
+    },
+    {
+        name: 'Food-Delivery',
+        desc: 'Full-stack mobile application with cart and order tracking.',
+        tags: ['Android', 'Firebase'],
+        link: 'https://github.com/arun-060/Food-Delivery-App',
+        lang: 'Kotlin'
+    },
+    {
+        name: 'Text-Analyzer',
+        desc: 'Scientific text complexity analysis using readability metrics.',
+        tags: ['Data Sci', 'NLP'],
+        link: 'https://github.com/arun-060/Text-Complexity-Analyzer',
+        lang: 'Python'
+    },
+    {
+        name: 'Fitness_App',
+        desc: 'Activity tracker with custom routines and progress graphs.',
+        tags: ['Mobile', 'UI'],
+        link: 'https://github.com/arun-060/Fitness_App',
+        lang: 'Java'
+    },
 ];
 
 const ProjectModal = ({ project, onClose }) => {
@@ -20,6 +56,31 @@ const ProjectModal = ({ project, onClose }) => {
 
     useEffect(() => {
         const fetchData = async () => {
+            const fallbackData = {
+                name: project.name,
+                description: project.desc,
+                stargazers_count: 0,
+                forks_count: 0,
+                watchers_count: 0,
+                open_issues_count: 0,
+                html_url: project.link,
+                default_branch: 'main',
+                created_at: new Date().toISOString(),
+                pushed_at: new Date().toISOString(),
+                size: 0,
+                owner: { type: 'User' },
+                language: project.lang,
+                topics: project.tags
+            };
+
+            const fallbackCommit = {
+                sha: 'latest',
+                commit: {
+                    author: { name: 'Arunkumar Gupta', date: new Date().toISOString() },
+                    message: `Initial commit for ${project.name}`
+                }
+            };
+
             try {
                 // Extract owner/repo from link
                 const urlParts = project.link.split('/');
@@ -28,16 +89,20 @@ const ProjectModal = ({ project, onClose }) => {
 
                 // Fetch basic repo data
                 const repoResponse = await fetch(`https://api.github.com/repos/${owner}/${repo}`);
-                if (!repoResponse.ok) throw new Error('Failed to fetch repo data');
+
+                if (!repoResponse.ok) {
+                    throw new Error('Failed to fetch repo data');
+                }
+
                 const repoInfo = await repoResponse.json();
 
                 // Fetch languages data
                 const langResponse = await fetch(`https://api.github.com/repos/${owner}/${repo}/languages`);
-                const langInfo = await langResponse.json();
+                const langInfo = langResponse.ok ? await langResponse.json() : { [project.lang]: 100 };
 
                 // Fetch latest commit
                 const commitResponse = await fetch(`https://api.github.com/repos/${owner}/${repo}/commits?per_page=1`);
-                const commitInfo = await commitResponse.json();
+                const commitInfo = commitResponse.ok ? await commitResponse.json() : [fallbackCommit];
 
                 setRepoData(repoInfo);
                 setLanguages(langInfo);
@@ -45,14 +110,19 @@ const ProjectModal = ({ project, onClose }) => {
                     setLatestCommit(commitInfo[0]);
                 }
                 setLoading(false);
+
             } catch (err) {
-                console.error(err);
-                setError(true);
+                console.warn("GitHub API Error (using fallback):", err);
+                // FORCE FALLBACK DATA
+                setRepoData(fallbackData);
+                setLanguages({ [project.lang]: 10000 }); // 100% main language
+                setLatestCommit(fallbackCommit);
                 setLoading(false);
             }
         };
 
         if (project) {
+            setLoading(true); // Reset loading state
             fetchData();
         }
 
@@ -66,7 +136,7 @@ const ProjectModal = ({ project, onClose }) => {
 
     // Helper to calculate language percentages
     const totalBytes = Object.values(languages).reduce((acc, curr) => acc + curr, 0);
-    const getPercentage = (bytes) => ((bytes / totalBytes) * 100).toFixed(1);
+    const getPercentage = (bytes) => totalBytes > 0 ? ((bytes / totalBytes) * 100).toFixed(1) : 0;
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm" onClick={onClose}>
@@ -129,11 +199,6 @@ const ProjectModal = ({ project, onClose }) => {
                     {loading ? (
                         <div className="flex items-center justify-center h-48 border-2 border-dashed border-slate-300 dark:border-slate-700 mb-8">
                             <div className="animate-spin h-8 w-8 border-4 border-blue-600 border-t-transparent rounded-full"></div>
-                        </div>
-                    ) : error ? (
-                        <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 font-mono text-sm mb-8">
-                            Error: Could not fetch additional data from GitHub API. Please check your connection.
-                            <br /><span className="text-xs text-red-400 mt-2 block">Note: API rate limits may apply.</span>
                         </div>
                     ) : (
                         <>
@@ -339,7 +404,7 @@ const Projects = () => {
                                 <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                                     {project.name}
                                 </h3>
-                                <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 flex-grow leading-relaxed">
+                                <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 flex-grow leading-relaxed line-clamp-2">
                                     {project.desc}
                                 </p>
 

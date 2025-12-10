@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import GithubStats from './GithubStats';
+import profileImg from '../assets/arun.png';
 
 const About = () => {
     return (
@@ -17,12 +18,12 @@ const About = () => {
                     >
                         {/* Image Frame */}
                         <div className="relative z-10 border-2 border-slate-900 dark:border-white bg-slate-50 dark:bg-slate-800 p-2 max-w-[300px] mx-auto md:max-w-full">
-                            <div className="bg-slate-200 dark:bg-slate-700 aspect-[4/5] flex items-center justify-center border border-slate-300 dark:border-slate-600">
-                                {/* Placeholder Graphic */}
-                                <div className="text-center opacity-30 text-slate-900 dark:text-white">
-                                    <div className="text-6xl md:text-8xl">Example</div>
-                                    <div className="text-sm font-bold uppercase mt-4">Profile_Image.jpg</div>
-                                </div>
+                            <div className="bg-slate-200 dark:bg-slate-700 aspect-[4/5] overflow-hidden border border-slate-300 dark:border-slate-600">
+                                <img
+                                    src={profileImg}
+                                    alt="Arunkumar Gupta"
+                                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                />
                             </div>
                         </div>
                         {/* Offset Shadow Box */}
@@ -43,13 +44,13 @@ const About = () => {
 
                         <div className="prose prose-lg text-slate-600 dark:text-slate-400 font-medium">
                             <p className="mb-6 indent-8">
-                                / * I am a Computer Engineering student at AISSMS College of Engineering.
+                                / * I am a Computer Engineering student at Gharda Institute of Technology.
                                 My compiler runs on coffee and curiosity. I build digital architectures
                                 that are scalable, readable, and efficient. * /
                             </p>
                             <p className="mb-6">
                                 My tech stack is diverse, spanning from the front-of-house (React UI)
-                                to the engine room (Python/Node.js) and pocket devices (Android).
+                                to the engine room (Python/Node.js/Java) and pocket devices (Android).
                                 I believe in open source and code that documents itself.
                             </p>
 

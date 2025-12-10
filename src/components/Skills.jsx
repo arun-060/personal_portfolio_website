@@ -29,6 +29,7 @@ const SkillCategory = ({ title, skills, delayOffset }) => (
                             src={`https://cdn.simpleicons.org/${skill.icon}/${skill.color ? skill.color : 'default'}`}
                             alt={skill.name}
                             className="w-5 h-5 opacity-80 group-hover:opacity-100 transition-opacity grayscale group-hover:grayscale-0"
+                            onError={(e) => { e.target.style.display = 'none'; }} // Hide broken icons
                         />
                     </div>
                     <span className="font-bold text-xs text-slate-600 dark:text-slate-200 group-hover:text-blue-700 dark:group-hover:text-blue-400 uppercase tracking-tight">{skill.name}</span>
@@ -39,43 +40,58 @@ const SkillCategory = ({ title, skills, delayOffset }) => (
 );
 
 const Skills = () => {
-    // Reusing the same data structure, just changing the visual wrapper
+    // Categories re-organized based on Resume
     const skillSets = [
         {
-            title: "Frontend.UI",
+            title: "Languages",
             skills: [
-                { name: "React", icon: "react", color: "61DAFB" },
+                { name: "JavaScript", icon: "javascript", color: "F7DF1E" },
+                { name: "TypeScript", icon: "typescript", color: "3178C6" },
+                { name: "Java", icon: "openjdk", color: "007396" },
+                { name: "Python", icon: "python", color: "3776AB" },
+                { name: "C++", icon: "cplusplus", color: "00599C" },
+                { name: "SQL", icon: "mysql", color: "4479A1" }, // Using MySQL icon for generic SQL
                 { name: "HTML5", icon: "html5", color: "E34F26" },
                 { name: "CSS3", icon: "css3", color: "1572B6" },
-                { name: "Tailwind", icon: "tailwindcss", color: "06B6D4" },
-                { name: "JS (ES6+)", icon: "javascript", color: "F7DF1E" },
             ]
         },
         {
-            title: "Backend.API",
+            title: "Frontend.Frameworks",
+            skills: [
+                { name: "React.js", icon: "react", color: "61DAFB" },
+                { name: "Redux", icon: "redux", color: "764ABC" },
+                { name: "Tailwind CSS", icon: "tailwindcss", color: "06B6D4" },
+                { name: "Bootstrap", icon: "bootstrap", color: "7952B3" },
+            ]
+        },
+        {
+            title: "Backend.Server",
             skills: [
                 { name: "Node.js", icon: "nodedotjs", color: "339933" },
-                { name: "Python", icon: "python", color: "3776AB" },
+                { name: "Express.js", icon: "express", color: "000000" },
+                { name: "Spring Boot", icon: "spring", color: "6DB33F" },
                 { name: "Flask", icon: "flask", color: "000000" },
+            ]
+        },
+        {
+            title: "Databases",
+            skills: [
+                { name: "MongoDB", icon: "mongodb", color: "47A248" },
+                { name: "MySQL", icon: "mysql", color: "4479A1" },
+                { name: "PostgreSQL", icon: "postgresql", color: "4169E1" },
                 { name: "Firebase", icon: "firebase", color: "FFCA28" },
             ]
         },
         {
-            title: "Mobile.Native",
+            title: "Cloud.DevOps",
             skills: [
-                { name: "Android", icon: "android", color: "3DDC84" },
-                { name: "Kotlin", icon: "kotlin", color: "7F52FF" },
-                { name: "Flutter", icon: "flutter", color: "02569B" },
-            ]
-        },
-        {
-            title: "Dev.Ops",
-            skills: [
+                { name: "Google Cloud", icon: "googlecloud", color: "4285F4" },
+                { name: "AWS", icon: "amazonaws", color: "232F3E" },
+                { name: "Docker", icon: "docker", color: "2496ED" },
                 { name: "Git", icon: "git", color: "F05032" },
                 { name: "GitHub", icon: "github", color: "181717" },
-                { name: "Linux", icon: "linux", color: "FCC624" },
             ]
-        },
+        }
     ];
 
     return (
