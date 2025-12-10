@@ -132,6 +132,17 @@ const ProjectModal = ({ project, onClose }) => {
         };
     }, [project]);
 
+    // Handle Escape Key
+    useEffect(() => {
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') {
+                onClose();
+            }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [onClose]);
+
     if (!project) return null;
 
     // Helper to calculate language percentages
