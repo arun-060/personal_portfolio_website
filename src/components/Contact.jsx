@@ -5,10 +5,16 @@ import { Mail, Phone, MapPin, Send, Linkedin, Github, Terminal } from 'lucide-re
 const Contact = () => {
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
+    };
+
     const handleSubmit = (e) => {
         e.preventDefault();
-        alert("Message simulated. Check console for data.");
-        console.log(formData);
+        const subject = `Portfolio Contact from ${formData.name}`;
+        const body = `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone || 'Not provided'}\n\nMessage:\n${formData.message}`;
+        window.location.href = `mailto:arunkumargupta93226@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     };
 
     return (
@@ -29,7 +35,7 @@ const Contact = () => {
                     >
                         <div>
                             <span className="text-blue-600 font-bold text-sm uppercase tracking-widest mb-2 block">// Connect</span>
-                            <h2 className="text-4xl font-black text-slate-900 dark:text-white mb-6">INITIALIZE_HANDSHAKE()</h2>
+                            <h2 className="text-4xl font-black text-slate-900 dark:text-white">INITIALIZE_HANDSHAKE()</h2>
                             <p className="text-slate-600 dark:text-slate-400 mb-10 font-medium max-w-md">
                                 Have a project that requires clean code or a complex problem that needs solving?
                                 Ping me.
@@ -90,6 +96,9 @@ const Contact = () => {
                                     </label>
                                     <input
                                         type="text"
+                                        name="name"
+                                        value={formData.name}
+                                        onChange={handleChange}
                                         className="w-full bg-transparent border-b border-slate-700 text-white focus:outline-none focus:border-blue-500 py-2 transition-colors placeholder-slate-700 text-base"
                                         placeholder='"Your Name"'
                                         required
@@ -101,6 +110,9 @@ const Contact = () => {
                                     </label>
                                     <input
                                         type="email"
+                                        name="email"
+                                        value={formData.email}
+                                        onChange={handleChange}
                                         className="w-full bg-transparent border-b border-slate-700 text-white focus:outline-none focus:border-blue-500 py-2 transition-colors placeholder-slate-700 text-base"
                                         placeholder='"your@email.com"'
                                         required
@@ -111,6 +123,9 @@ const Contact = () => {
                                         const message =
                                     </label>
                                     <textarea
+                                        name="message"
+                                        value={formData.message}
+                                        onChange={handleChange}
                                         rows="4"
                                         className="w-full bg-slate-900/50 border border-slate-700 text-white focus:outline-none focus:border-blue-500 p-3 transition-colors placeholder-slate-700 text-base"
                                         placeholder='"Write your message here..."'
