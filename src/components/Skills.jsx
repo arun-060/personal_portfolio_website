@@ -52,7 +52,7 @@ const Skills = () => {
                 { name: "C++", icon: "cplusplus", color: "00599C" },
                 { name: "SQL", icon: "mysql", color: "4479A1" }, // Using MySQL icon for generic SQL
                 { name: "HTML5", icon: "html5", color: "E34F26" },
-                { name: "CSS3", icon: "css3", color: "1572B6" },
+                { name: "CSS3", icon: "css3" },
             ]
         },
         {
@@ -69,7 +69,7 @@ const Skills = () => {
             skills: [
                 { name: "Node.js", icon: "nodedotjs", color: "339933" },
                 { name: "Express.js", icon: "express", color: "000000" },
-                { name: "Spring Boot", icon: "spring", color: "6DB33F" },
+                { name: "Spring Boot", icon: "springboot", color: "6DB33F" },
                 { name: "Flask", icon: "flask", color: "000000" },
             ]
         },
@@ -86,7 +86,7 @@ const Skills = () => {
             title: "Cloud.DevOps",
             skills: [
                 { name: "Google Cloud", icon: "googlecloud", color: "4285F4" },
-                { name: "AWS", icon: "amazonaws", color: "232F3E" },
+                { name: "AWS", icon: "amazonwebservices" },
                 { name: "Docker", icon: "docker", color: "2496ED" },
                 { name: "Git", icon: "git", color: "F05032" },
                 { name: "GitHub", icon: "github", color: "181717" },

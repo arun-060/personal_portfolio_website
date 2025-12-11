@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background: Slate 900 -->
+  <rect width="512" height="512" rx="100" fill="#0f172a"/>
+  
+  <!-- Terminal Prompt Style "A" or Icon -->
+  <path d="M120 400 L256 120 L392 400" stroke="#3b82f6" stroke-width="60" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M180 300 L332 300" stroke="#3b82f6" stroke-width="60" stroke-linecap="round"/>
+  
+  <!-- Underscore / Cursor -->
+  <rect x="200" y="420" width="112" height="40" fill="#ffffff" rx="10"/>
+</svg>
